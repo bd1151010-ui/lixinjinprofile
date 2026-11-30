@@ -3,23 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>李昕衿 | 個人主頁</title>
+    <title>李昕衿 | 個人主頁 & 創作空間</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 
     <style>
+        /* =========================================
+           1. 溫暖棕色美學色彩系統 (Brown Aesthetic)
+           ========================================= */
         :root {
-            --bg-sunlit: #FFFDF9;
-            --surface-white: #FFFFFF;
-            --coral-pink: #FF5E7E;
-            --sunny-gold: #FFB800;
-            --sky-cyan: #00B4D8;
-            --fresh-mint: #10B981;
-            --text-dark: #1E293B;
-            --text-muted: #64748B;
-            --border-soft: #F1F5F9;
-            --shadow-warm: 0 12px 32px -8px rgba(255, 94, 126, 0.12), 0 4px 12px -2px rgba(0, 180, 216, 0.06);
+            --bg-latte: #F3EAE0;
+            --bg-cream: #FAF5EE;
+            --surface-white: #FFFDF9;
+            --espresso: #3C2415;
+            --mocha: #5C3A21;
+            --caramel: #9C6644;
+            --toffee: #B08968;
+            --sand: #DDB892;
+            --oat: #E6CCB2;
+            --text-dark: #362216;
+            --text-muted: #7F5539;
+            --border-soft: #E6CCB2;
+            --shadow-warm: 0 12px 32px -8px rgba(60, 36, 21, 0.12), 0 4px 12px -2px rgba(156, 102, 68, 0.08);
         }
 
         * {
@@ -34,13 +40,14 @@
 
         body {
             font-family: 'Inter', 'Noto Sans TC', sans-serif;
-            background-color: var(--bg-sunlit);
+            background-color: var(--bg-latte);
             background-image: 
-                radial-gradient(circle at 12% 10%, rgba(255, 184, 0, 0.14) 0%, transparent 40%),
-                radial-gradient(circle at 88% 18%, rgba(255, 94, 126, 0.14) 0%, transparent 42%),
-                radial-gradient(circle at 50% 85%, rgba(0, 180, 216, 0.12) 0%, transparent 48%);
+                radial-gradient(circle at 10% 8%, rgba(176, 137, 104, 0.24) 0%, transparent 42%),
+                radial-gradient(circle at 90% 15%, rgba(156, 102, 68, 0.20) 0%, transparent 45%),
+                radial-gradient(circle at 18% 58%, rgba(221, 184, 146, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 85% 88%, rgba(127, 85, 57, 0.18) 0%, transparent 48%);
             color: var(--text-dark);
-            line-height: 1.6;
+            line-height: 1.65;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -51,18 +58,21 @@
             color: inherit;
         }
 
+        /* =========================================
+           2. 導覽列
+           ========================================= */
         header {
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(255, 253, 249, 0.85);
+            background: rgba(243, 234, 224, 0.88);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 94, 126, 0.15);
+            border-bottom: 1px solid rgba(156, 102, 68, 0.22);
         }
 
         .nav-container {
-            max-width: 920px;
+            max-width: 980px;
             margin: 0 auto;
             padding: 0 1.5rem;
             height: 64px;
@@ -73,605 +83,83 @@
 
         .brand {
             font-weight: 800;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.55rem;
             letter-spacing: 0.04em;
+            color: var(--espresso);
         }
 
         .brand-dot {
             width: 11px;
             height: 11px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--coral-pink), var(--sunny-gold));
+            background: linear-gradient(135deg, var(--mocha), var(--toffee));
+        }
+
+        .brand-en {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 1.5rem;
-            font-size: 0.9rem;
+            gap: 1.35rem;
+            font-size: 0.88rem;
             font-weight: 600;
             color: var(--text-muted);
         }
 
         .nav-links a:hover {
-            color: var(--coral-pink);
+            color: var(--espresso);
             transition: color 0.2s ease;
         }
 
+        /* =========================================
+           3. 主容器與標題樣式
+           ========================================= */
         main {
-            max-width: 920px;
+            max-width: 980px;
             width: 100%;
             margin: 0 auto;
-            padding: 2.5rem 1.5rem 4rem;
+            padding: 2.5rem 1.5rem 4.5rem;
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 3.5rem;
+            gap: 4rem;
         }
 
         section {
             scroll-margin-top: 84px;
         }
 
+        .section-header {
+            margin-bottom: 1.5rem;
+        }
+
         .section-title {
-            font-size: 1.4rem;
+            font-size: 1.45rem;
             font-weight: 800;
-            margin-bottom: 1.25rem;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            color: var(--text-dark);
+            gap: 0.55rem;
+            color: var(--espresso);
         }
 
         .title-accent {
             width: 6px;
             height: 22px;
             border-radius: 99px;
-            background: linear-gradient(180deg, var(--coral-pink), var(--sunny-gold));
+            background: linear-gradient(180deg, var(--mocha), var(--toffee));
             display: inline-block;
         }
 
-        .hero-card {
-            background: var(--surface-white);
-            border-radius: 28px;
-            padding: 2.25rem;
-            box-shadow: var(--shadow-warm);
-            border: 1px solid rgba(255, 184, 0, 0.25);
-            display: grid;
-            grid-template-columns: 240px 1fr;
-            gap: 2.25rem;
-            align-items: center;
-        }
-
-        .photo-frame {
-            width: 100%;
-            aspect-ratio: 4 / 5;
-            border-radius: 22px;
-            padding: 6px;
-            background: linear-gradient(135deg, var(--coral-pink), var(--sunny-gold), var(--sky-cyan));
-            box-shadow: 0 10px 24px rgba(255, 94, 126, 0.18);
-            position: relative;
-        }
-
-        .photo-inner {
-            width: 100%;
-            height: 100%;
-            border-radius: 17px;
-            background: #FFF5F7;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .photo-inner img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 20%;
-            border-radius: 15px;
-            display: block;
-        }
-
-        .dept-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.35rem 0.9rem;
-            border-radius: 99px;
-            background: linear-gradient(90deg, rgba(255, 94, 126, 0.12), rgba(255, 184, 0, 0.15));
-            color: #D9385A;
-            font-size: 0.8rem;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-        }
-
-        .hero-name {
-            font-size: 2.4rem;
-            font-weight: 900;
-            line-height: 1.2;
-            margin-bottom: 0.85rem;
-            letter-spacing: -0.02em;
-        }
-
-        .hero-name span {
-            background: linear-gradient(90deg, var(--coral-pink), #FF8A00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .motto-box {
-            background: #FFF9EC;
-            border-left: 4px solid var(--sunny-gold);
-            padding: 0.85rem 1.1rem;
-            border-radius: 0 14px 14px 0;
-            font-size: 1rem;
-            font-weight: 600;
-            color: #475569;
-            margin-bottom: 1.4rem;
-        }
-
-        .interest-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-        }
-
-        .interest-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.45rem 0.95rem;
-            border-radius: 99px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            transition: transform 0.2s ease;
-        }
-
-        .interest-pill:hover {
-            transform: translateY(-2px);
-        }
-
-        .pill-read { background: #FEF3C7; color: #B45309; }
-        .pill-draw { background: #FCE7F3; color: #BE185D; }
-        .pill-music { background: #E0F2FE; color: #0369A1; }
-        .pill-walk { background: #D1FAE5; color: #047857; }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-        }
-
-        .skill-card {
-            background: var(--surface-white);
-            border-radius: 24px;
-            padding: 1.6rem;
-            box-shadow: var(--shadow-warm);
-            border: 1px solid var(--border-soft);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 1.1rem;
-            transition: transform 0.25s ease;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .skill-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .skill-title-group {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .skill-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #FFFFFF;
-        }
-
-        .icon-code { background: linear-gradient(135deg, var(--sky-cyan), #3B82F6); }
-        .icon-math { background: linear-gradient(135deg, var(--coral-pink), var(--sunny-gold)); }
-
-        .skill-name {
-            font-size: 1.05rem;
-            font-weight: 800;
-        }
-
-        .skill-sub {
-            font-size: 0.78rem;
+        .section-desc {
+            font-size: 0.88rem;
             color: var(--text-muted);
+            margin-top: 0.25rem;
+            padding-left: 0.9rem;
         }
-
-        .skill-tag {
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 0.25rem 0.65rem;
-            border-radius: 99px;
-        }
-
-        .code-window {
-            background: #1E293B;
-            color: #E2E8F0;
-            border-radius: 16px;
-            padding: 1rem 1.15rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            line-height: 1.65;
-        }
-
-        .code-dots {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 0.6rem;
-        }
-
-        .code-dots span {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-        }
-
-        .c-kw { color: #F472B6; }
-        .c-var { color: #38BDF8; }
-        .c-key { color: #FBBF24; }
-        .c-str { color: #34D399; }
-
-        .math-window {
-            background: linear-gradient(135deg, #FFF5F7 0%, #FFFBEB 100%);
-            border: 1px solid rgba(255, 94, 126, 0.2);
-            border-radius: 16px;
-            padding: 1rem;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .math-formula {
-            font-family: 'Times New Roman', Georgia, serif;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #BE185D;
-            letter-spacing: 0.03em;
-            margin-bottom: 0.35rem;
-        }
-
-        .math-caption {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-bottom: 0.4rem;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.1rem;
-        }
-
-        .contact-card {
-            background: var(--surface-white);
-            border-radius: 20px;
-            padding: 1.25rem;
-            box-shadow: var(--shadow-warm);
-            border: 1px solid var(--border-soft);
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .contact-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--coral-pink);
-        }
-
-        .contact-top {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-        }
-
-        .contact-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .ci-email { background: #E0F2FE; color: #0284C7; }
-        .ci-line { background: #D1FAE5; color: #059669; }
-        .ci-ig { background: #FCE7F3; color: #DB2777; }
-
-        .contact-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .contact-title {
-            font-size: 0.95rem;
-            font-weight: 800;
-        }
-
-        .contact-value {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            background: #F8FAFC;
-            padding: 0.5rem 0.75rem;
-            border-radius: 10px;
-            color: var(--text-dark);
-            word-break: break-all;
-            user-select: all;
-            -webkit-user-select: all;
-        }
-
-        .contact-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.35rem;
-            padding: 0.55rem 0.9rem;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #FFFFFF;
-            text-align: center;
-            transition: opacity 0.2s ease;
-        }
-
-        .contact-btn:hover {
-            opacity: 0.9;
-        }
-
-        .btn-email { background: linear-gradient(135deg, var(--sky-cyan), #2563EB); }
-        .btn-line { background: linear-gradient(135deg, #10B981, #059669); }
-        .btn-ig { background: linear-gradient(135deg, var(--coral-pink), #EC4899); }
-
-        footer {
-            text-align: center;
-            padding: 1.75rem 1.5rem;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            border-top: 1px solid rgba(255, 94, 126, 0.12);
-            background: rgba(255, 255, 255, 0.6);
-        }
-
-        @media (max-width: 768px) {
-            .hero-card {
-                grid-template-columns: 1fr;
-                text-align: center;
-                padding: 1.75rem;
-                gap: 1.75rem;
-            }
-
-            .photo-frame {
-                max-width: 220px;
-                margin: 0 auto;
-            }
-
-            .motto-box {
-                border-left: none;
-                border-top: 4px solid var(--sunny-gold);
-                border-radius: 14px;
-            }
-
-            .interest-list {
-                justify-content: center;
-            }
-
-            .skills-grid,
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .nav-links {
-                gap: 1rem;
-                font-size: 0.85rem;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <header>
-        <div class="nav-container">
-            <a href="#" class="brand">
-                <span class="brand-dot"></span>
-                <span>李昕衿</span>
-            </a>
-            <nav class="nav-links">
-                <a href="#about">關於我</a>
-                <a href="#skills">核心技能</a>
-                <a href="#contact">聯絡方式</a>
-            </nav>
-        </div>
-    </header>
-
-    <main>
-        <section id="about">
-            <div class="hero-card">
-                
-                <!-- 個人照片區塊：已設定為讀取同資料夾的 123123.jpg -->
-                <div class="photo-frame">
-                    <div class="photo-inner">
-                        <img src="123123.jpg" alt="李昕衿的個人照片">
-                    </div>
-                </div>
-
-                <div>
-                    <div class="dept-badge">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                        </svg>
-                        黎明技術學院 ‧ 數位多媒體系
-                    </div>
-
-                    <h1 class="hero-name">你好，我是 <span>李昕衿</span></h1>
-
-                    <div class="motto-box">
-                        「喜歡簡單生活，也喜歡認真對待每一件事。」
-                    </div>
-
-                    <div class="interest-list">
-                        <span class="interest-pill pill-read">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                            讀書
-                        </span>
-                        <span class="interest-pill pill-draw">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-                            繪畫
-                        </span>
-                        <span class="interest-pill pill-music">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                            聽歌
-                        </span>
-                        <span class="interest-pill pill-walk">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/></svg>
-                            走路
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills">
-            <h2 class="section-title">
-                <span class="title-accent"></span>
-                核心技能
-            </h2>
-
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-header">
-                        <div class="skill-title-group">
-                            <div class="skill-icon icon-code">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                            </div>
-                            <div>
-                                <div class="skill-name">寫代碼 Coding</div>
-                                <div class="skill-sub">邏輯思維與程式開發</div>
-                            </div>
-                        </div>
-                        <span class="skill-tag" style="background:#E0F2FE; color:#0369A1;">Logic</span>
-                    </div>
-
-                    <div class="code-window">
-                        <div class="code-dots">
-                            <span style="background:#FF5F56;"></span>
-                            <span style="background:#FFBD2E;"></span>
-                            <span style="background:#27C93F;"></span>
-                        </div>
-                        <div><span class="c-kw">const</span> <span class="c-var">xinJin</span> = {</div>
-                        <div>&nbsp;&nbsp;<span class="c-key">name</span>: <span class="c-str">'李昕衿'</span>,</div>
-                        <div>&nbsp;&nbsp;<span class="c-key">style</span>: <span class="c-str">'簡單生活 x 認真對待'</span>,</div>
-                        <div>&nbsp;&nbsp;<span class="c-key">goal</span>: <span class="c-str">'持續學習與創造價值'</span></div>
-                        <div>};</div>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-header">
-                        <div class="skill-title-group">
-                            <div class="skill-icon icon-math">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg>
-                            </div>
-                            <div>
-                                <div class="skill-name">微積分 Calculus</div>
-                                <div class="skill-sub">數理分析與推理基礎</div>
-                            </div>
-                        </div>
-                        <span class="skill-tag" style="background:#FCE7F3; color:#BE185D;">Math</span>
-                    </div>
-
-                    <div class="math-window">
-                        <div class="math-formula">
-                            &int;<sub>a</sub><sup>b</sup> <i>f</i>(<i>x</i>) <i>dx</i> = <i>F</i>(<i>b</i>) &minus; <i>F</i>(<i>a</i>)
-                        </div>
-                        <div class="math-caption">「理解變化的本質，尋求最佳化解答」</div>
-                        <svg width="100%" height="44" viewBox="0 0 220 44" fill="none">
-                            <path d="M 5 38 Q 55 4, 110 22 T 215 8 L 215 42 L 5 42 Z" fill="rgba(255, 94, 126, 0.14)"/>
-                            <path d="M 5 38 Q 55 4, 110 22 T 215 8" stroke="#FF5E7E" stroke-width="2.5" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact">
-            <h2 class="section-title">
-                <span class="title-accent"></span>
-                聯絡方式
-            </h2>
-
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <div class="contact-top">
-                        <div class="contact-icon ci-email">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                        </div>
-                        <div>
-                            <div class="contact-label">電子郵件</div>
-                            <div class="contact-title">Email</div>
-                        </div>
-                    </div>
-                    <div class="contact-value">BD1151010@mail.lit.edu.tw</div>
-                    <a href="mailto:BD1151010@mail.lit.edu.tw" class="contact-btn btn-email">發送信件</a>
-                </div>
-
-                <div class="contact-card">
-                    <div class="contact-top">
-                        <div class="contact-icon ci-line">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-                        </div>
-                        <div>
-                            <div class="contact-label">即時通訊（點擊文字全選）</div>
-                            <div class="contact-title">Line ID</div>
-                        </div>
-                    </div>
-                    <div class="contact-value">LIXINJIN</div>
-                    <a href="https://line.me/ti/p/~LIXINJIN" target="_blank" rel="noopener noreferrer" class="contact-btn btn-line">開啟 Line</a>
-                </div>
-
-                <div class="contact-card">
-                    <div class="contact-top">
-                        <div class="contact-icon ci-ig">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                        </div>
-                        <div>
-                            <div class="contact-label">社群動態</div>
-                            <div class="contact-title">Instagram</div>
-                        </div>
-                    </div>
-                    <div class="contact-value">@TAI_taithing</div>
-                    <a href="https://instagram.com/TAI_taithing" target="_blank" rel="noopener noreferrer" class="contact-btn btn-ig">前往 Instagram</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        © 2026 李昕衿 Li Xin-Jin · 黎明技術學院 數位多媒體系
-    </footer>
-
-</body>
-</html>
