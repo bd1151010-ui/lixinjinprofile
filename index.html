@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -76,20 +75,6 @@
     .animate-fade-up {
       animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-
-    /* Responsive wrapper for Pinterest iframe so it never causes horizontal overflow on mobile */
-    .pinterest-frame-wrapper {
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto;
-      overflow: hidden;
-      border-radius: 16px;
-    }
-    .pinterest-frame-wrapper iframe {
-      display: block;
-      max-width: 100%;
-      margin: 0 auto;
-    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#7c0a02]/15 selection:text-[#7c0a02]">
@@ -126,10 +111,18 @@
               title="Click to upload your profile photo"
               aria-label="Upload profile photo"
               style="width: 92px; height: 92px;"
-              class="rounded-full border-2 border-[#7c0a02] p-1 bg-soft overflow-hidden relative block focus:outline-none focus:ring-2 focus:ring-[#7c0a02]/40 transition-transform duration-300 group-hover:scale-[1.03]"
-            >
-              <!-- Default Artistic SVG Avatar -->
-              <div id="default-avatar" class="w-full h-full rounded-full overflow-hidden bg-[#F4EFE6] flex items-center justify-center">
+              <!-- Default Profile Image (694bdb0e-44a7-40d4-affc-ca5f938542cf.jpg) -->
+              <img
+                id="custom-avatar-img"
+                src="694bdb0e-44a7-40d4-affc-ca5f938542cf.jpg"
+                alt="李昕衿 profile photo"
+                style="object-fit: cover; object-position: center 25%;"
+                class="w-full h-full object-cover rounded-full"
+                onerror="this.classList.add('hidden'); document.getElementById('default-avatar').classList.remove('hidden');"
+              />
+
+              <!-- Fallback Artistic SVG Avatar -->
+              <div id="default-avatar" class="hidden w-full h-full rounded-full overflow-hidden bg-[#F4EFE6] flex items-center justify-center">
                 <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                   <defs>
                     <radialGradient id="paperGlow" cx="50%" cy="40%" r="60%">
@@ -145,14 +138,6 @@
                   <circle cx="36" cy="34" r="2.2" fill="#7c0a02" opacity="0.45" />
                 </svg>
               </div>
-
-              <!-- Uploaded Custom Image Preview -->
-              <img
-                id="custom-avatar-img"
-                src=""
-                alt="李昕衿 profile photo"
-                class="hidden w-full h-full object-cover rounded-full"
-              />
 
               <!-- Subtle Hover Camera Overlay -->
               <div class="absolute inset-1 rounded-full bg-[#262220]/55 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center text-white text-[11px] font-medium tracking-wide">
@@ -407,30 +392,6 @@
       </div>
     </section>
 
-    <!-- 5. FEATURED VISUAL / PINTEREST EMBED: 'Curated Pin' -->
-    <section aria-labelledby="pin-heading" class="animate-fade-up" style="animation-delay: 260ms;">
-      <div class="bg-card border border-borderline rounded-3xl p-6 sm:p-8 shadow-[0_8px_30px_rgb(38,34,32,0.04)] text-center">
-        <div class="mb-5">
-          <span class="text-[11px] uppercase tracking-[0.2em] text-[#7c0a02] font-medium">Visual Mood</span>
-          <h2 id="pin-heading" class="font-serifDisplay font-semibold text-xl sm:text-2xl text-ink mt-1">
-            Curated Pin
-          </h2>
-        </div>
-
-        <!-- Responsive Centered Container for Exact Pinterest Iframe -->
-        <div class="pinterest-frame-wrapper bg-soft/60 border border-borderline p-2 sm:p-4 flex justify-center">
-          <iframe
-            src="https://assets.pinterest.com/ext/embed.html?id=1098385796641738632"
-            height="1000"
-            width="600"
-            frameborder="0"
-            scrolling="no"
-            title="Curated Pinterest Pin for 李昕衿"
-          ></iframe>
-        </div>
-      </div>
-    </section>
-
     <!-- Minimal Footer -->
     <footer class="text-center pt-2 pb-6 text-xs text-muted space-y-1">
       <p class="font-serifDisplay text-sm text-[#7c0a02]">李昕衿</p>
@@ -446,40 +407,10 @@
       // Storage Keys
       const AVATAR_STORAGE_KEY = 'lxy_personal_avatar_v1';
       const NOTES_STORAGE_KEY = 'lxy_quiet_notes_v1';
+      const DEFAULT_AVATAR_SRC = '694bdb0e-44a7-40d4-affc-ca5f938542cf.jpg';
 
       // DOM Elements
-      const avatarTrigger = document.getElementById('avatar-trigger');
-      const avatarInput = document.getElementById('avatar-input');
-      const defaultAvatar = document.getElementById('default-avatar');
-      const customAvatarImg = document.getElementById('custom-avatar-img');
-      const resetAvatarBtn = document.getElementById('reset-avatar-btn');
-
-      const noteForm = document.getElementById('note-form');
-      const visitorNameInput = document.getElementById('visitor-name');
-      const visitorMessageInput = document.getElementById('visitor-message');
-      const charCounter = document.getElementById('char-counter');
-      const notesList = document.getElementById('notes-list');
-      const noteCountBadge = document.getElementById('note-count');
-      const vibePills = document.querySelectorAll('.vibe-pill');
-
-      const toast = document.getElementById('toast');
-      const toastMessage = document.getElementById('toast-message');
-      let toastTimeout = null;
-      let selectedVibe = 'Whisper';
-
-      // Helper: Gentle non-intrusive toast notification (never uses alert())
-      function showToast(message) {
-        toastMessage.textContent = message;
-        toast.classList.remove('opacity-0', 'translate-y-3');
-        toast.classList.add('opacity-100', 'translate-y-0');
-
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          toast.classList.remove('opacity-100', 'translate-y-0');
-          toast.classList.add('opacity-0', 'translate-y-3');
-        }, 2800);
-      }
-
+// ... existing code ... -->
       // ==========================================
       // 1. PROFILE PHOTO UPLOAD & LOCALSTORAGE
       // ==========================================
@@ -488,13 +419,17 @@
           const savedDataUrl = localStorage.getItem(AVATAR_STORAGE_KEY);
           if (savedDataUrl) {
             customAvatarImg.src = savedDataUrl;
+            customAvatarImg.style.objectFit = 'cover';
+            customAvatarImg.style.objectPosition = 'center 25%';
             customAvatarImg.classList.remove('hidden');
             defaultAvatar.classList.add('hidden');
             resetAvatarBtn.classList.remove('hidden');
           } else {
-            customAvatarImg.src = '';
-            customAvatarImg.classList.add('hidden');
-            defaultAvatar.classList.remove('hidden');
+            customAvatarImg.src = DEFAULT_AVATAR_SRC;
+            customAvatarImg.style.objectFit = 'cover';
+            customAvatarImg.style.objectPosition = 'center 25%';
+            customAvatarImg.classList.remove('hidden');
+            defaultAvatar.classList.add('hidden');
             resetAvatarBtn.classList.add('hidden');
           }
         } catch (err) {
@@ -503,54 +438,12 @@
       }
 
       avatarTrigger.addEventListener('click', () => {
-        avatarInput.click();
-      });
-
-      avatarInput.addEventListener('change', (event) => {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-
-        if (!file.type.startsWith('image/')) {
-          showToast('Please choose a valid image file.');
-          return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          const img = new Image();
-          img.onload = function () {
-            // Resize gently to fit cleanly in localStorage while staying crisp at 92x92
-            const canvas = document.createElement('canvas');
-            const size = 280;
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-
-            const minSide = Math.min(img.width, img.height);
-            const sx = (img.width - minSide) / 2;
-            const sy = (img.height - minSide) / 2;
-            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-
-            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
-            try {
-              localStorage.setItem(AVATAR_STORAGE_KEY, compressedDataUrl);
-              applySavedAvatar();
-              showToast('Profile photo updated.');
-            } catch (storageErr) {
-              showToast('Photo is too large to save locally.');
-            }
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-        avatarInput.value = '';
-      });
-
+// ... existing code ... -->
       resetAvatarBtn.addEventListener('click', () => {
         try {
           localStorage.removeItem(AVATAR_STORAGE_KEY);
           applySavedAvatar();
-          showToast('Restored default ink emblem.');
+          showToast('Restored default profile photo.');
         } catch (err) {
           console.warn(err);
         }
@@ -558,171 +451,4 @@
 
       // ==========================================
       // 2. VISITOR MESSAGE BOARD ('Leave a Quiet Note')
-      // ==========================================
-      const defaultNotes = [
-        {
-          id: 'seed-1',
-          author: 'A passing listener',
-          vibe: 'Song Rec',
-          text: 'Leaving a soft piano nocturne here for your evening walk. No need to reply—just enjoy the quiet.',
-          timestamp: 'Earlier today',
-        },
-        {
-          id: 'seed-2',
-          author: 'Fellow pawn',
-          vibe: 'Chess Move',
-          text: '1. d4 — whenever you feel like playing a slow, unhurried game over tea.',
-          timestamp: 'Yesterday',
-        },
-      ];
-
-      function getNotes() {
-        try {
-          const raw = localStorage.getItem(NOTES_STORAGE_KEY);
-          if (!raw) {
-            localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(defaultNotes));
-            return [...defaultNotes];
-          }
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : [...defaultNotes];
-        } catch (err) {
-          return [...defaultNotes];
-        }
-      }
-
-      function saveNotes(notes) {
-        try {
-          localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
-        } catch (err) {
-          showToast('Could not save note to browser storage.');
-        }
-      }
-
-      function escapeHtml(str) {
-        const div = document.createElement('div');
-        div.textContent = str;
-        return div.innerHTML;
-      }
-
-      function formatTimestamp() {
-        const now = new Date();
-        return now.toLocaleDateString(undefined, {
-          month: 'short',
-          day: 'numeric',
-        }) + ' · ' + now.toLocaleTimeString(undefined, {
-          hour: '2-digit',
-          minute: '2-digit',
-        });
-      }
-
-      function renderNotes() {
-        const notes = getNotes();
-        noteCountBadge.textContent = `${notes.length} ${notes.length === 1 ? 'note' : 'notes'}`;
-
-        if (notes.length === 0) {
-          notesList.innerHTML = `
-            <div class="text-center py-8 px-4 rounded-2xl border border-dashed border-borderline text-muted text-sm">
-              Silence fills the room. Be the first to leave a gentle note above.
-            </div>
-          `;
-          return;
-        }
-
-        notesList.innerHTML = notes
-          .map(
-            (note) => `
-            <article class="group bg-paper/90 border border-borderline hover:border-[#7c0a02]/30 rounded-2xl p-4 sm:p-5 transition-all">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2.5 flex-wrap">
-                  <span class="font-medium text-sm text-ink">${escapeHtml(note.author)}</span>
-                  <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#7c0a02]/10 text-[#7c0a02]">
-                    ${escapeHtml(note.vibe)}
-                  </span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <time class="text-[11px] text-muted">${escapeHtml(note.timestamp)}</time>
-                  <button
-                    type="button"
-                    data-delete-id="${escapeHtml(note.id)}"
-                    title="Remove note"
-                    aria-label="Remove note"
-                    class="delete-note-btn opacity-60 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 text-muted hover:text-[#7c0a02] p-1 rounded-lg transition-all"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <p class="text-sm text-ink/90 leading-relaxed whitespace-pre-line break-words">${escapeHtml(note.text)}</p>
-            </article>
-          `
-          )
-          .join('');
-      }
-
-      // Vibe Pill Selection
-      vibePills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          vibePills.forEach((p) => {
-            p.classList.remove('active', 'border-[#7c0a02]', 'bg-[#7c0a02]', 'text-white');
-            p.classList.add('border-borderline', 'bg-card', 'text-muted');
-          });
-          pill.classList.add('active', 'border-[#7c0a02]', 'bg-[#7c0a02]', 'text-white');
-          pill.classList.remove('border-borderline', 'bg-card', 'text-muted');
-          selectedVibe = pill.getAttribute('data-vibe') || 'Whisper';
-        });
-      });
-
-      // Character Counter
-      visitorMessageInput.addEventListener('input', () => {
-        charCounter.textContent = `${visitorMessageInput.value.length} / 400`;
-      });
-
-      // Handle Form Submit
-      noteForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const rawText = visitorMessageInput.value.trim();
-        if (!rawText) {
-          showToast('Please write a brief message first.');
-          return;
-        }
-
-        const rawName = visitorNameInput.value.trim();
-        const newNote = {
-          id: 'note-' + Date.now(),
-          author: rawName || 'A quiet visitor',
-          vibe: selectedVibe,
-          text: rawText,
-          timestamp: formatTimestamp(),
-        };
-
-        const notes = getNotes();
-        notes.unshift(newNote);
-        saveNotes(notes);
-        renderNotes();
-
-        visitorMessageInput.value = '';
-        charCounter.textContent = '0 / 400';
-        showToast('Your quiet note has been left on the page.');
-      });
-
-      // Handle Note Deletion (Event Delegation)
-      notesList.addEventListener('click', (event) => {
-        const deleteBtn = event.target.closest('.delete-note-btn');
-        if (!deleteBtn) return;
-
-        const targetId = deleteBtn.getAttribute('data-delete-id');
-        const updatedNotes = getNotes().filter((n) => n.id !== targetId);
-        saveNotes(updatedNotes);
-        renderNotes();
-        showToast('Note removed.');
-      });
-
-      // Initialize on Page Load
-      applySavedAvatar();
-      renderNotes();
-    })();
-  </script>
-</body>
-</html>
+// ... existing code ... -->
