@@ -1,130 +1,727 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>李昕衿 | 個人主頁 & 創作空間</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-brown-deep: #4A3222;
-            --bg-cream: #FAF5EE;
-            --surface-white: #FFFDF9;
-            --espresso: #2C1A10;
-            --mocha: #5C3A21;
-            --caramel: #9C6644;
-            --toffee: #B08968;
-            --sand: #DDB892;
-            --oat: #E6CCB2;
-            --text-dark: #2C1A10;
-            --text-muted: #7F5539;
-            --shadow-warm: 0 16px 36px -6px rgba(25, 13, 6, 0.35), 0 4px 14px -2px rgba(25, 13, 6, 0.2);
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李昕衿 — Quiet Corner</title>
+
+  <!-- Google Fonts: Noto Serif SC for refined Chinese serif, Cormorant Garamond for English editorial serif, Plus Jakarta Sans for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF7F2',
+            card: '#FFFFFF',
+            soft: '#F4EFE6',
+            borderline: '#E5DDD1',
+            ink: '#262220',
+            muted: '#6E655F',
+            crimson: '#7c0a02',
+          },
+          fontFamily: {
+            serifDisplay: ['"Noto Serif SC"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            serifQuote: ['"Cormorant Garamond"', '"Noto Serif SC"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle paper grain & smooth transitions */
+    body {
+      background-color: #FAF7F2;
+      color: #262220;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-image: radial-gradient(rgba(124, 10, 2, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+      overflow-x: hidden;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6CCC0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7c0a02;
+    }
+
+    /* Gentle fade-in animation */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Responsive wrapper for Pinterest iframe so it never causes horizontal overflow on mobile */
+    .pinterest-frame-wrapper {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .pinterest-frame-wrapper iframe {
+      display: block;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#7c0a02]/15 selection:text-[#7c0a02]">
+
+  <!-- Subtle Floating Notification Toast (Replaces alert()) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-[#262220] text-[#FAF7F2] text-sm px-4 py-3 rounded-2xl shadow-lg border border-[#7c0a02]/30 flex items-center gap-2.5"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#7c0a02]"></span>
+    <span id="toast-message">Saved quietly.</span>
+  </div>
+
+  <!-- Main Centered Editorial Container -->
+  <main class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-10 sm:space-y-12">
+
+    <!-- 1. HEADER: Profile Picture + Name '李昕衿' Side-by-Side in a Straight Horizontal Line -->
+    <header class="animate-fade-up">
+      <div
+        class="bg-card/90 backdrop-blur-sm border border-borderline rounded-3xl p-6 sm:p-8 shadow-[0_8px_30px_rgb(38,34,32,0.04)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+      >
+        <!-- Exact Straight Horizontal Line Requirement: Profile Pic + Name -->
+        <div
+          style="display: flex; flex-direction: row; align-items: center; gap: 20px;"
+          class="min-w-0"
+        >
+          <!-- Interactive Circular Avatar (92px x 92px) -->
+          <div class="relative group shrink-0">
+            <button
+              type="button"
+              id="avatar-trigger"
+              title="Click to upload your profile photo"
+              aria-label="Upload profile photo"
+              style="width: 92px; height: 92px;"
+              class="rounded-full border-2 border-[#7c0a02] p-1 bg-soft overflow-hidden relative block focus:outline-none focus:ring-2 focus:ring-[#7c0a02]/40 transition-transform duration-300 group-hover:scale-[1.03]"
+            >
+              <!-- Default Artistic SVG Avatar -->
+              <div id="default-avatar" class="w-full h-full rounded-full overflow-hidden bg-[#F4EFE6] flex items-center justify-center">
+                <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="paperGlow" cx="50%" cy="40%" r="60%">
+                      <stop offset="0%" stop-color="#FAF7F2" />
+                      <stop offset="100%" stop-color="#EDE4D5" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#paperGlow)" />
+                  <!-- Minimalist Ink Botanical / Crescent Motif -->
+                  <circle cx="60" cy="46" r="17" fill="none" stroke="#7c0a02" stroke-width="2" opacity="0.85" />
+                  <path d="M30 98 C34 76, 86 76, 90 98" fill="none" stroke="#7c0a02" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+                  <path d="M84 26 Q92 34 84 42 Q76 34 84 26 Z" fill="#7c0a02" opacity="0.2" />
+                  <circle cx="36" cy="34" r="2.2" fill="#7c0a02" opacity="0.45" />
+                </svg>
+              </div>
+
+              <!-- Uploaded Custom Image Preview -->
+              <img
+                id="custom-avatar-img"
+                src=""
+                alt="李昕衿 profile photo"
+                class="hidden w-full h-full object-cover rounded-full"
+              />
+
+              <!-- Subtle Hover Camera Overlay -->
+              <div class="absolute inset-1 rounded-full bg-[#262220]/55 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center text-white text-[11px] font-medium tracking-wide">
+                <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+                <span>Photo</span>
+              </div>
+            </button>
+
+            <!-- Hidden File Input -->
+            <input
+              type="file"
+              id="avatar-input"
+              accept="image/*"
+              class="hidden"
+            />
+          </div>
+
+          <!-- Name in Exact Hex Color #7c0a02 -->
+          <div class="min-w-0">
+            <h1
+              style="color: #7c0a02;"
+              class="font-serifDisplay font-bold text-3xl sm:text-4xl tracking-wider leading-tight truncate"
+            >
+              李昕衿
+            </h1>
+            <p class="text-xs sm:text-sm text-muted mt-1 tracking-wide">
+              Personal Space &amp; Quiet Notes
+            </p>
+          </div>
+        </div>
+
+        <!-- Subtle Status Pill & Reset Photo Option -->
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-soft border border-borderline text-xs text-muted">
+            <span class="w-2 h-2 rounded-full bg-[#7c0a02]/80 animate-pulse"></span>
+            Quiet Mode
+          </span>
+          <button
+            type="button"
+            id="reset-avatar-btn"
+            title="Reset profile photo to default"
+            class="hidden text-xs text-muted hover:text-[#7c0a02] px-2.5 py-1.5 rounded-full border border-transparent hover:border-borderline transition-colors"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. PERSONAL MESSAGE / QUOTE BANNER -->
+    <section aria-label="Personal Quote" class="animate-fade-up" style="animation-delay: 80ms;">
+      <blockquote
+        class="bg-card border border-borderline border-l-4 border-l-[#7c0a02] rounded-2xl p-6 sm:p-8 shadow-[0_6px_24px_rgb(38,34,32,0.03)] relative"
+      >
+        <div class="flex items-start gap-4">
+          <span
+            aria-hidden="true"
+            class="font-serifQuote text-5xl leading-none text-[#7c0a02]/25 select-none -mt-1"
+          >“</span>
+          <p class="font-serifQuote italic text-xl sm:text-2xl text-ink leading-relaxed tracking-wide">
+            Smiling politely while my head asks for silence… so please don't be loud with me.
+          </p>
+        </div>
+      </blockquote>
+    </section>
+
+    <!-- 3. HOBBIES SECTION: 'Quiet Pastimes & Hobbies' -->
+    <section aria-labelledby="hobbies-heading" class="animate-fade-up" style="animation-delay: 140ms;">
+      <div class="flex items-center justify-between mb-4 px-1">
+        <h2 id="hobbies-heading" class="font-serifDisplay font-semibold text-xl sm:text-2xl text-ink tracking-wide">
+          Quiet Pastimes &amp; Hobbies
+        </h2>
+        <span class="text-xs uppercase tracking-widest text-muted">05 Rituals</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Hobby 1: Listening to music -->
+        <div class="group bg-card hover:bg-soft/80 border border-borderline hover:border-[#7c0a02]/40 rounded-2xl p-4 flex items-center gap-3.5 transition-all duration-200 shadow-[0_2px_10px_rgb(38,34,32,0.02)] hover:-translate-y-0.5">
+          <div class="w-10 h-10 rounded-xl bg-soft group-hover:bg-card border border-borderline flex items-center justify-center text-[#7c0a02] shrink-0 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-medium text-sm sm:text-base text-ink">Listening to music</h3>
+            <p class="text-xs text-muted">Soft melodies &amp; headphones</p>
+          </div>
+        </div>
+
+        <!-- Hobby 2: Painting -->
+        <div class="group bg-card hover:bg-soft/80 border border-borderline hover:border-[#7c0a02]/40 rounded-2xl p-4 flex items-center gap-3.5 transition-all duration-200 shadow-[0_2px_10px_rgb(38,34,32,0.02)] hover:-translate-y-0.5">
+          <div class="w-10 h-10 rounded-xl bg-soft group-hover:bg-card border border-borderline flex items-center justify-center text-[#7c0a02] shrink-0 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-medium text-sm sm:text-base text-ink">Painting</h3>
+            <p class="text-xs text-muted">Colors speaking without words</p>
+          </div>
+        </div>
+
+        <!-- Hobby 3: Long walks -->
+        <div class="group bg-card hover:bg-soft/80 border border-borderline hover:border-[#7c0a02]/40 rounded-2xl p-4 flex items-center gap-3.5 transition-all duration-200 shadow-[0_2px_10px_rgb(38,34,32,0.02)] hover:-translate-y-0.5">
+          <div class="w-10 h-10 rounded-xl bg-soft group-hover:bg-card border border-borderline flex items-center justify-center text-[#7c0a02] shrink-0 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7a2 2 0 11-4 0 2 2 0 014 0zM9 14l2-2 3 3 2-2m-7 6l1.5-4.5M15 21l-1.5-4.5" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-medium text-sm sm:text-base text-ink">Long walks</h3>
+            <p class="text-xs text-muted">Unhurried paths &amp; fresh air</p>
+          </div>
+        </div>
+
+        <!-- Hobby 4: Playing chess -->
+        <div class="group bg-card hover:bg-soft/80 border border-borderline hover:border-[#7c0a02]/40 rounded-2xl p-4 flex items-center gap-3.5 transition-all duration-200 shadow-[0_2px_10px_rgb(38,34,32,0.02)] hover:-translate-y-0.5">
+          <div class="w-10 h-10 rounded-xl bg-soft group-hover:bg-card border border-borderline flex items-center justify-center text-[#7c0a02] shrink-0 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l-1 4h2l-1 4h-6L8 7h2L9 3zm-2 14h10l1 4H6l1-4zm2-6h6l1 6H8l1-6z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-medium text-sm sm:text-base text-ink">Playing chess</h3>
+            <p class="text-xs text-muted">Quiet strategy &amp; patience</p>
+          </div>
+        </div>
+
+        <!-- Hobby 5: Learning new languages -->
+        <div class="group bg-card hover:bg-soft/80 border border-borderline hover:border-[#7c0a02]/40 rounded-2xl p-4 flex items-center gap-3.5 transition-all duration-200 shadow-[0_2px_10px_rgb(38,34,32,0.02)] hover:-translate-y-0.5 sm:col-span-2 lg:col-span-2">
+          <div class="w-10 h-10 rounded-xl bg-soft group-hover:bg-card border border-borderline flex items-center justify-center text-[#7c0a02] shrink-0 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-medium text-sm sm:text-base text-ink">Learning new languages</h3>
+            <p class="text-xs text-muted">Discovering new ways to express gentle thoughts</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE VISITOR MESSAGE BOX: 'Leave a Quiet Note' -->
+    <section aria-labelledby="notes-heading" class="animate-fade-up" style="animation-delay: 200ms;">
+      <div class="bg-card border border-borderline rounded-3xl p-6 sm:p-8 shadow-[0_8px_30px_rgb(38,34,32,0.04)]">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <h2 id="notes-heading" class="font-serifDisplay font-semibold text-xl sm:text-2xl text-ink tracking-wide">
+              Leave a Quiet Note
+            </h2>
+            <p class="text-xs sm:text-sm text-muted mt-1">
+              Keep your voice soft—leave a song recommendation, a chess challenge, or a kind whisper.
+            </p>
+          </div>
+          <span id="note-count" class="text-xs font-medium text-[#7c0a02] bg-[#7c0a02]/10 px-3 py-1 rounded-full self-start sm:self-auto">
+            2 notes
+          </span>
+        </div>
+
+        <!-- Note Submission Form -->
+        <form id="note-form" class="space-y-4 bg-soft/70 border border-borderline rounded-2xl p-4 sm:p-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Visitor Name Input -->
+            <div>
+              <label for="visitor-name" class="block text-xs font-medium text-muted mb-1.5">
+                Your Name <span class="opacity-70">(optional)</span>
+              </label>
+              <input
+                type="text"
+                id="visitor-name"
+                maxlength="40"
+                placeholder="A quiet visitor"
+                class="w-full bg-card border border-borderline focus:border-[#7c0a02] focus:ring-2 focus:ring-[#7c0a02]/15 rounded-xl px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 outline-none transition-all"
+              />
+            </div>
+
+            <!-- Soft Note Vibe Tag Selector -->
+            <div>
+              <label class="block text-xs font-medium text-muted mb-1.5">
+                Note Vibe
+              </label>
+              <div id="vibe-selector" class="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Select note vibe">
+                <button
+                  type="button"
+                  data-vibe="Whisper"
+                  class="vibe-pill active px-3 py-1.5 rounded-xl text-xs font-medium border border-[#7c0a02] bg-[#7c0a02] text-white transition-all"
+                >
+                  Whisper
+                </button>
+                <button
+                  type="button"
+                  data-vibe="Song Rec"
+                  class="vibe-pill px-3 py-1.5 rounded-xl text-xs font-medium border border-borderline bg-card text-muted hover:border-[#7c0a02]/40 transition-all"
+                >
+                  Song Rec
+                </button>
+                <button
+                  type="button"
+                  data-vibe="Chess Move"
+                  class="vibe-pill px-3 py-1.5 rounded-xl text-xs font-medium border border-borderline bg-card text-muted hover:border-[#7c0a02]/40 transition-all"
+                >
+                  Chess Move
+                </button>
+                <button
+                  type="button"
+                  data-vibe="Kind Word"
+                  class="vibe-pill px-3 py-1.5 rounded-xl text-xs font-medium border border-borderline bg-card text-muted hover:border-[#7c0a02]/40 transition-all"
+                >
+                  Kind Word
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message Textarea -->
+          <div>
+            <label for="visitor-message" class="block text-xs font-medium text-muted mb-1.5">
+              Your Message
+            </label>
+            <textarea
+              id="visitor-message"
+              rows="3"
+              maxlength="400"
+              required
+              placeholder="Write something calm and thoughtful..."
+              class="w-full bg-card border border-borderline focus:border-[#7c0a02] focus:ring-2 focus:ring-[#7c0a02]/15 rounded-xl px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 outline-none transition-all resize-none"
+            ></textarea>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <span id="char-counter" class="text-[11px] text-muted">0 / 400</span>
+            <button
+              type="submit"
+              class="inline-flex items-center gap-2 bg-[#7c0a02] hover:bg-[#610802] active:scale-[0.99] text-white text-sm font-medium px-5 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer"
+            >
+              <span>Send Quietly</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Submitted Notes List -->
+        <div id="notes-list" class="mt-6 space-y-3.5" aria-live="polite">
+          <!-- Populated dynamically via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED VISUAL / PINTEREST EMBED: 'Curated Pin' -->
+    <section aria-labelledby="pin-heading" class="animate-fade-up" style="animation-delay: 260ms;">
+      <div class="bg-card border border-borderline rounded-3xl p-6 sm:p-8 shadow-[0_8px_30px_rgb(38,34,32,0.04)] text-center">
+        <div class="mb-5">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#7c0a02] font-medium">Visual Mood</span>
+          <h2 id="pin-heading" class="font-serifDisplay font-semibold text-xl sm:text-2xl text-ink mt-1">
+            Curated Pin
+          </h2>
+        </div>
+
+        <!-- Responsive Centered Container for Exact Pinterest Iframe -->
+        <div class="pinterest-frame-wrapper bg-soft/60 border border-borderline p-2 sm:p-4 flex justify-center">
+          <iframe
+            src="https://assets.pinterest.com/ext/embed.html?id=1098385796641738632"
+            height="1000"
+            width="600"
+            frameborder="0"
+            scrolling="no"
+            title="Curated Pinterest Pin for 李昕衿"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="text-center pt-2 pb-6 text-xs text-muted space-y-1">
+      <p class="font-serifDisplay text-sm text-[#7c0a02]">李昕衿</p>
+      <p>Made for peaceful days, quiet music, and unhurried thoughts.</p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Storage Keys
+      const AVATAR_STORAGE_KEY = 'lxy_personal_avatar_v1';
+      const NOTES_STORAGE_KEY = 'lxy_quiet_notes_v1';
+
+      // DOM Elements
+      const avatarTrigger = document.getElementById('avatar-trigger');
+      const avatarInput = document.getElementById('avatar-input');
+      const defaultAvatar = document.getElementById('default-avatar');
+      const customAvatarImg = document.getElementById('custom-avatar-img');
+      const resetAvatarBtn = document.getElementById('reset-avatar-btn');
+
+      const noteForm = document.getElementById('note-form');
+      const visitorNameInput = document.getElementById('visitor-name');
+      const visitorMessageInput = document.getElementById('visitor-message');
+      const charCounter = document.getElementById('char-counter');
+      const notesList = document.getElementById('notes-list');
+      const noteCountBadge = document.getElementById('note-count');
+      const vibePills = document.querySelectorAll('.vibe-pill');
+
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimeout = null;
+      let selectedVibe = 'Whisper';
+
+      // Helper: Gentle non-intrusive toast notification (never uses alert())
+      function showToast(message) {
+        toastMessage.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2800);
+      }
+
+      // ==========================================
+      // 1. PROFILE PHOTO UPLOAD & LOCALSTORAGE
+      // ==========================================
+      function applySavedAvatar() {
+        try {
+          const savedDataUrl = localStorage.getItem(AVATAR_STORAGE_KEY);
+          if (savedDataUrl) {
+            customAvatarImg.src = savedDataUrl;
+            customAvatarImg.classList.remove('hidden');
+            defaultAvatar.classList.add('hidden');
+            resetAvatarBtn.classList.remove('hidden');
+          } else {
+            customAvatarImg.src = '';
+            customAvatarImg.classList.add('hidden');
+            defaultAvatar.classList.remove('hidden');
+            resetAvatarBtn.classList.add('hidden');
+          }
+        } catch (err) {
+          console.warn('Unable to read avatar from storage:', err);
+        }
+      }
+
+      avatarTrigger.addEventListener('click', () => {
+        avatarInput.click();
+      });
+
+      avatarInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+          showToast('Please choose a valid image file.');
+          return;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            // Resize gently to fit cleanly in localStorage while staying crisp at 92x92
+            const canvas = document.createElement('canvas');
+            const size = 280;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            try {
+              localStorage.setItem(AVATAR_STORAGE_KEY, compressedDataUrl);
+              applySavedAvatar();
+              showToast('Profile photo updated.');
+            } catch (storageErr) {
+              showToast('Photo is too large to save locally.');
+            }
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+        avatarInput.value = '';
+      });
+
+      resetAvatarBtn.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(AVATAR_STORAGE_KEY);
+          applySavedAvatar();
+          showToast('Restored default ink emblem.');
+        } catch (err) {
+          console.warn(err);
+        }
+      });
+
+      // ==========================================
+      // 2. VISITOR MESSAGE BOARD ('Leave a Quiet Note')
+      // ==========================================
+      const defaultNotes = [
+        {
+          id: 'seed-1',
+          author: 'A passing listener',
+          vibe: 'Song Rec',
+          text: 'Leaving a soft piano nocturne here for your evening walk. No need to reply—just enjoy the quiet.',
+          timestamp: 'Earlier today',
+        },
+        {
+          id: 'seed-2',
+          author: 'Fellow pawn',
+          vibe: 'Chess Move',
+          text: '1. d4 — whenever you feel like playing a slow, unhurried game over tea.',
+          timestamp: 'Yesterday',
+        },
+      ];
+
+      function getNotes() {
+        try {
+          const raw = localStorage.getItem(NOTES_STORAGE_KEY);
+          if (!raw) {
+            localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(defaultNotes));
+            return [...defaultNotes];
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [...defaultNotes];
+        } catch (err) {
+          return [...defaultNotes];
+        }
+      }
+
+      function saveNotes(notes) {
+        try {
+          localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
+        } catch (err) {
+          showToast('Could not save note to browser storage.');
+        }
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function formatTimestamp() {
+        const now = new Date();
+        return now.toLocaleDateString(undefined, {
+          month: 'short',
+          day: 'numeric',
+        }) + ' · ' + now.toLocaleTimeString(undefined, {
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+      }
+
+      function renderNotes() {
+        const notes = getNotes();
+        noteCountBadge.textContent = `${notes.length} ${notes.length === 1 ? 'note' : 'notes'}`;
+
+        if (notes.length === 0) {
+          notesList.innerHTML = `
+            <div class="text-center py-8 px-4 rounded-2xl border border-dashed border-borderline text-muted text-sm">
+              Silence fills the room. Be the first to leave a gentle note above.
+            </div>
+          `;
+          return;
         }
 
-        html {
-            scroll-behavior: smooth;
+        notesList.innerHTML = notes
+          .map(
+            (note) => `
+            <article class="group bg-paper/90 border border-borderline hover:border-[#7c0a02]/30 rounded-2xl p-4 sm:p-5 transition-all">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="font-medium text-sm text-ink">${escapeHtml(note.author)}</span>
+                  <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#7c0a02]/10 text-[#7c0a02]">
+                    ${escapeHtml(note.vibe)}
+                  </span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <time class="text-[11px] text-muted">${escapeHtml(note.timestamp)}</time>
+                  <button
+                    type="button"
+                    data-delete-id="${escapeHtml(note.id)}"
+                    title="Remove note"
+                    aria-label="Remove note"
+                    class="delete-note-btn opacity-60 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 text-muted hover:text-[#7c0a02] p-1 rounded-lg transition-all"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <p class="text-sm text-ink/90 leading-relaxed whitespace-pre-line break-words">${escapeHtml(note.text)}</p>
+            </article>
+          `
+          )
+          .join('');
+      }
+
+      // Vibe Pill Selection
+      vibePills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          vibePills.forEach((p) => {
+            p.classList.remove('active', 'border-[#7c0a02]', 'bg-[#7c0a02]', 'text-white');
+            p.classList.add('border-borderline', 'bg-card', 'text-muted');
+          });
+          pill.classList.add('active', 'border-[#7c0a02]', 'bg-[#7c0a02]', 'text-white');
+          pill.classList.remove('border-borderline', 'bg-card', 'text-muted');
+          selectedVibe = pill.getAttribute('data-vibe') || 'Whisper';
+        });
+      });
+
+      // Character Counter
+      visitorMessageInput.addEventListener('input', () => {
+        charCounter.textContent = `${visitorMessageInput.value.length} / 400`;
+      });
+
+      // Handle Form Submit
+      noteForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const rawText = visitorMessageInput.value.trim();
+        if (!rawText) {
+          showToast('Please write a brief message first.');
+          return;
         }
 
-        body {
-            font-family: 'Inter', 'Noto Sans TC', sans-serif;
-            background-color: #4A3222;
-            background-image: 
-                radial-gradient(circle at 15% 10%, rgba(176, 137, 104, 0.25) 0%, transparent 45%),
-                radial-gradient(circle at 85% 20%, rgba(156, 102, 68, 0.22) 0%, transparent 48%),
-                linear-gradient(180deg, #4A3222 0%, #3A2518 50%, #2E1D12 100%);
-            color: var(--text-dark);
-            line-height: 1.65;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+        const rawName = visitorNameInput.value.trim();
+        const newNote = {
+          id: 'note-' + Date.now(),
+          author: rawName || 'A quiet visitor',
+          vibe: selectedVibe,
+          text: rawText,
+          timestamp: formatTimestamp(),
+        };
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+        const notes = getNotes();
+        notes.unshift(newNote);
+        saveNotes(notes);
+        renderNotes();
 
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: rgba(46, 29, 18, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(221, 184, 146, 0.2);
-        }
+        visitorMessageInput.value = '';
+        charCounter.textContent = '0 / 400';
+        showToast('Your quiet note has been left on the page.');
+      });
 
-        .nav-container {
-            max-width: 980px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+      // Handle Note Deletion (Event Delegation)
+      notesList.addEventListener('click', (event) => {
+        const deleteBtn = event.target.closest('.delete-note-btn');
+        if (!deleteBtn) return;
 
-        .brand {
-            font-weight: 800;
-            font-size: 1.15rem;
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-            letter-spacing: 0.04em;
-            color: #FFFDF9;
-        }
+        const targetId = deleteBtn.getAttribute('data-delete-id');
+        const updatedNotes = getNotes().filter((n) => n.id !== targetId);
+        saveNotes(updatedNotes);
+        renderNotes();
+        showToast('Note removed.');
+      });
 
-        .brand-dot {
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--sand), var(--toffee));
-        }
-
-        .brand-en {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--sand);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 1.35rem;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--oat);
-        }
-
-        .nav-links a:hover {
-            color: #FFFDF9;
-        }
-
-        main {
-            max-width: 980px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 2.5rem 1.5rem 4.5rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 4rem;
-        }
-
-        section {
-            scroll-margin-top: 84px;
-        }
-
-        .section-header {
-            margin-bottom: 1.5rem;
-        }
-
-        .section-
+      // Initialize on Page Load
+      applySavedAvatar();
+      renderNotes();
+    })();
+  </script>
+</body>
+</html>
