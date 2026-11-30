@@ -10,22 +10,22 @@
 
     <style>
         /* =========================================
-           1. 溫暖棕色美學色彩系統 (Brown Aesthetic)
+           1. 深邃溫暖棕色背景系統 (Rich Brown Backdrop)
            ========================================= */
         :root {
-            --bg-latte: #F3EAE0;
+            --bg-brown-deep: #4A3222;
+            --bg-brown-mid: #5C3F2B;
             --bg-cream: #FAF5EE;
             --surface-white: #FFFDF9;
-            --espresso: #3C2415;
+            --espresso: #2C1A10;
             --mocha: #5C3A21;
             --caramel: #9C6644;
             --toffee: #B08968;
             --sand: #DDB892;
             --oat: #E6CCB2;
-            --text-dark: #362216;
+            --text-dark: #2C1A10;
             --text-muted: #7F5539;
-            --border-soft: #E6CCB2;
-            --shadow-warm: 0 12px 32px -8px rgba(60, 36, 21, 0.12), 0 4px 12px -2px rgba(156, 102, 68, 0.08);
+            --shadow-warm: 0 16px 36px -6px rgba(25, 13, 6, 0.35), 0 4px 14px -2px rgba(25, 13, 6, 0.2);
         }
 
         * {
@@ -40,12 +40,14 @@
 
         body {
             font-family: 'Inter', 'Noto Sans TC', sans-serif;
-            background-color: var(--bg-latte);
+            /* 真正的濃郁咖啡棕背景 */
+            background-color: var(--bg-brown-deep);
             background-image: 
-                radial-gradient(circle at 10% 8%, rgba(176, 137, 104, 0.24) 0%, transparent 42%),
-                radial-gradient(circle at 90% 15%, rgba(156, 102, 68, 0.20) 0%, transparent 45%),
-                radial-gradient(circle at 18% 58%, rgba(221, 184, 146, 0.28) 0%, transparent 45%),
-                radial-gradient(circle at 85% 88%, rgba(127, 85, 57, 0.18) 0%, transparent 48%);
+                radial-gradient(circle at 15% 10%, rgba(176, 137, 104, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(156, 102, 68, 0.22) 0%, transparent 48%),
+                radial-gradient(circle at 20% 65%, rgba(127, 85, 57, 0.28) 0%, transparent 50%),
+                linear-gradient(180deg, #4A3222 0%, #3A2518 50%, #2E1D12 100%);
+            background-attachment: fixed;
             color: var(--text-dark);
             line-height: 1.65;
             min-height: 100vh;
@@ -59,16 +61,16 @@
         }
 
         /* =========================================
-           2. 導覽列
+           2. 導覽列 (深棕半透明玻璃質感)
            ========================================= */
         header {
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(243, 234, 224, 0.88);
+            background: rgba(46, 29, 18, 0.85);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(156, 102, 68, 0.22);
+            border-bottom: 1px solid rgba(221, 184, 146, 0.2);
         }
 
         .nav-container {
@@ -88,78 +90,9 @@
             align-items: center;
             gap: 0.55rem;
             letter-spacing: 0.04em;
-            color: var(--espresso);
+            color: #FFFDF9;
         }
 
         .brand-dot {
             width: 11px;
             height: 11px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--mocha), var(--toffee));
-        }
-
-        .brand-en {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-muted);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 1.35rem;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--text-muted);
-        }
-
-        .nav-links a:hover {
-            color: var(--espresso);
-            transition: color 0.2s ease;
-        }
-
-        /* =========================================
-           3. 主容器與標題樣式
-           ========================================= */
-        main {
-            max-width: 980px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 2.5rem 1.5rem 4.5rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 4rem;
-        }
-
-        section {
-            scroll-margin-top: 84px;
-        }
-
-        .section-header {
-            margin-bottom: 1.5rem;
-        }
-
-        .section-title {
-            font-size: 1.45rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-            color: var(--espresso);
-        }
-
-        .title-accent {
-            width: 6px;
-            height: 22px;
-            border-radius: 99px;
-            background: linear-gradient(180deg, var(--mocha), var(--toffee));
-            display: inline-block;
-        }
-
-        .section-desc {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            margin-top: 0.25rem;
-            padding-left: 0.9rem;
-        }
